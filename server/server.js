@@ -21,9 +21,14 @@ dns.setServers(["8.8.8.8"]);
 app.use(express.json()); //built-in middleware
 
 // app.use(cors({ origin: "https://fullstack-quickcart.vercel.app", credentials: true }))
+
+const allowedOrigins = [
+  "http://localhost:5137",
+  "https://fullstack-quickcart.vercel.app"
+]
 app.use(
   cors({
-    origin: "https://fullstack-quickcart.vercel.app",
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
