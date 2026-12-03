@@ -1,8 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
 import toast from "react-hot-toast";
 import AuthContext from "./AuthContext";
+import API_URL from "../config/api";
 
-const API_BASE_URL = "https://fullstack-quickcart-1.onrender.com"
+const API_BASE_URL = `${API_URL}`
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
