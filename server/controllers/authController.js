@@ -35,6 +35,9 @@ export const login = async (req, res) => {
                 .json({ message: "Incorrect Password", success: false });
         }
 
+        console.log("JWT_SECRET exists:", Boolean(process.env.JWT_SECRET));
+        console.log("JWT_SECRET length:", process.env.JWT_SECRET?.length);
+
         //token creation
         const token = jwt.sign(
             { id: isExist._id, email: isExist.email, role: isExist.role },
