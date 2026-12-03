@@ -11,6 +11,9 @@ import { Toaster } from "react-hot-toast";
 import AdminLayout from "./layouts/AdminLayout";
 import AdminDashboard from "./page/AdminDashboard";
 import UsersManagement from "./page/UsersManagement";
+import ProductManagement from "./page/ProductManagement";
+import ProtectedRoute from "./components/ProtectedRoute";
+import PublicOnlyRoute from "./components/PublicOnlyRoute";
 
 const App = () => {
   return (
@@ -22,12 +25,34 @@ const App = () => {
           <Route path="/products" element={<Products />} />
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/cart" element={<Cart />} />
-          <Route path="/admin" element={<AdminLayout />}>
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
             <Route index element={<AdminDashboard />} />
-            <Route path="/admin/users" element={<UsersManagement />} />
+            <Route path="users" element={<UsersManagement />} />
+            <Route path="products" element={<ProductManagement />} />
           </Route>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route
+            path="/login"
+            element={
+              <PublicOnlyRoute>
+                <Login />
+              </PublicOnlyRoute>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <PublicOnlyRoute>
+                <Register />
+              </PublicOnlyRoute>
+            }
+          />
         </Route>
       </Routes>
     </>
