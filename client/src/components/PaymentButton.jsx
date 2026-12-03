@@ -2,7 +2,6 @@ import { useState } from "react";
 import axios from "axios";
 import API_URL from "../config/api";
 
-
 function PaymentButton() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -39,13 +38,17 @@ function PaymentButton() {
         // Step 3: Verify payment on backend
         handler: async function (response) {
           try {
-            const { data } = await axios.post(`${API_URL}/verify-payment`, {
-              razorpay_order_id: response.razorpay_order_id,
+            const { data } = await axios.post(
+              `${API_URL}/verify-payment`,
+              { withCredentials: true },
+              {
+                razorpay_order_id: response.razorpay_order_id,
 
-              razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_payment_id: response.razorpay_payment_id,
 
-              razorpay_signature: response.razorpay_signature,
-            });
+                razorpay_signature: response.razorpay_signature,
+              },
+            );
 
             if (data.success) {
               setMessage("Payment successful!");
@@ -85,6 +88,7 @@ function PaymentButton() {
       // Step 5: Handle payment failure
       paymentObject.on("payment.failed", function (response) {
         setMessage(response.error.description || "Payment failed");
+        setLoading(false);
       });
 
       paymentObject.open();
