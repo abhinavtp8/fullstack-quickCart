@@ -40,14 +40,12 @@ function PaymentButton() {
           try {
             const { data } = await axios.post(
               `${API_URL}/verify-payment`,
-              { withCredentials: true },
               {
                 razorpay_order_id: response.razorpay_order_id,
-
                 razorpay_payment_id: response.razorpay_payment_id,
-
                 razorpay_signature: response.razorpay_signature,
               },
+              { withCredentials: true },
             );
 
             if (data.success) {
