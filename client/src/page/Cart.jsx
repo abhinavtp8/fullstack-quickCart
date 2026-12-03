@@ -230,28 +230,9 @@ const Cart = () => {
                 </div>
               </div>
 
-              <button
-                onClick={handlePayment}
-                disabled={loading}
-                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-black px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-              >
-                {loading ? "Processing..." : "Proceed to Checkout"}
-                {!loading && (
-                  <svg
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 12h14m-7-7 7 7-7 7"
-                    />
-                  </svg>
-                )}
-              </button>
+              <div className="mt-8 w-full">
+                <PaymentButton />
+              </div>
 
               <p className="mt-4 text-center text-xs text-gray-400">
                 Secure checkout
