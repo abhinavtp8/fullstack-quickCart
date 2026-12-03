@@ -93,27 +93,32 @@ export const AuthProvider = ({ children }) => {
   };
 
   // Handle Register
-  const register = async (userData) => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(userData),
-      });
+  
+const register = async (userData) => {
+  try {
+    const res = await fetch(`${API_BASE_URL}/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(userData),
+      credentials: "include",
+    });
 
-      const data = await res.json();
+    const data = await res.json();
 
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || "Registration failed");
-      }
-
-      toast.success(data.message || "Registration successful! Please login.");
-      return data;
-    } catch (error) {
-      toast.error(error.message || "Registration failed");
-      throw error;
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || "Registration failed");
     }
-  };
+
+    setUser(data.user);
+
+    toast.success(data.message || "Registration successful!");
+    return data;
+  } catch (error) {
+    toast.error(error.message || "Registration failed");
+    throw error;
+  }
+};
+
 
   // Handle Logout
  const logout = async () => {

@@ -4,15 +4,60 @@ import jwt from "jsonwebtoken";
 
 export const register = async (req, res) => {
   try {
-    const user = req.body;
-    const newUser = await User.create(user);
-    res.status(201).json({
-      message: "Registration completed",
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, email and password are required",
+      });
+    }
+
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return res.status(409).json({
+        success: false,
+        message: "Email already registered",
+      });
+    }
+
+    const newUser = await User.create({
+      name,
+      email,
+      password,
+      role: "user",
+    });
+
+    const token = jwt.sign(
+      {
+        id: newUser._id,
+        email: newUser.email,
+        role: newUser.role,
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: "1hr" },
+    );
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+      maxAge: 60 * 60 * 1000,
+    });
+
+    return res.status(201).json({
       success: true,
-      newUser,
+      message: "Registration successful",
+      user: {
+        _id: newUser._id,
+        name: newUser.name,
+        email: newUser.email,
+        role: newUser.role,
+      },
     });
   } catch (error) {
-    res.status(500).json({ message: error.message, success: false });
+    return res.status(500).json({ success: false, message: error.message });
   }
 };
 
