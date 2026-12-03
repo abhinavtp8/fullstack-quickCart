@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../config/api";
 
-const API_URL = "http://localhost:5000";
 
 function PaymentButton() {
   const [loading, setLoading] = useState(false);
