@@ -1,14 +1,30 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { user, loading, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    setIsOpen(false);
+    navigate("/login", { replace: true });
+  };
 
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Products", path: "/products" },
-    { name: "Login", path: "/login" },
+    ...(loading
+      ? []
+      : user
+        ? [{ name: "Profile", path: "/profile" }]
+        : [
+            { name: "Login", path: "/login" },
+            { name: "Register", path: "/register" },
+          ]),
     { name: "Cart", path: "/cart" },
   ];
 
@@ -17,12 +33,19 @@ const Header = () => {
       isActive ? "text-yellow-600" : "text-gray-600 hover:text-black"
     }`;
 
+  const handleNavigation = () => setIsOpen(false);
+
+  const handleLogoutClick = async () => {
+    await handleLogout();
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
         {/* Brand */}
         <Link
           to="/"
+          onClick={handleNavigation}
           className="text-2xl font-bold tracking-tight text-gray-900"
         >
           Brand<span className="text-yellow-500">.</span>
@@ -40,6 +63,15 @@ const Header = () => {
               {link.name}
             </NavLink>
           ))}
+
+          {!loading && user && (
+            <button
+              onClick={handleLogoutClick}
+              className="text-sm font-medium text-red-500 transition-colors hover:text-red-700"
+            >
+              Logout
+            </button>
+          )}
         </nav>
 
         {/* Desktop CTA */}
@@ -92,7 +124,7 @@ const Header = () => {
       <div
         className={`overflow-hidden border-t border-gray-100 bg-white transition-all duration-300 md:hidden ${
           isOpen
-            ? "max-h-96 opacity-100"
+            ? "max-h-[500px] opacity-100"
             : "max-h-0 border-transparent opacity-0"
         }`}
       >
@@ -102,7 +134,7 @@ const Header = () => {
               key={link.path}
               to={link.path}
               end={link.path === "/"}
-              onClick={() => setIsOpen(false)}
+              onClick={handleNavigation}
               className={({ isActive }) =>
                 `rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   isActive
@@ -114,6 +146,15 @@ const Header = () => {
               {link.name}
             </NavLink>
           ))}
+
+          {!loading && user && (
+            <button
+              onClick={handleLogoutClick}
+              className="mt-2 rounded-lg px-4 py-3 text-left text-sm font-semibold text-red-500 transition hover:bg-red-50"
+            >
+              Logout
+            </button>
+          )}
 
           <button className="mt-3 rounded-full bg-gray-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-yellow-500 hover:text-gray-900">
             Enquire ↗

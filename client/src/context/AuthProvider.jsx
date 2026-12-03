@@ -116,19 +116,26 @@ export const AuthProvider = ({ children }) => {
   };
 
   // Handle Logout
-  const logout = async () => {
-    try {
-      await fetch(`${API_BASE_URL}/logout`, {
-        method: "POST",
-        credentials: "include",
-      });
-    } catch (error) {
-      console.error("Logout request error:", error);
-    } finally {
-      setUser(null);
-      toast.success("Logged out successfully");
-    }
-  };
+ const logout = async () => {
+   try {
+     const res = await fetch(`${API_BASE_URL}/logout`, {
+       method: "POST",
+       credentials: "include",
+     });
+
+     const data = await res.json();
+
+     if (!res.ok || !data.success) {
+       throw new Error(data.message || "Logout failed");
+     }
+
+     setUser(null);
+     toast.success(data.message || "Logged out successfully");
+   } catch (error) {
+     console.error("Logout error:", error);
+     toast.error(error.message || "Logout failed");
+   }
+ };
 
   const value = {
     user,
