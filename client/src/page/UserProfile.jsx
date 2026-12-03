@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import API_URL from '../config/api'
 
 const UserProfile = () => {
 
@@ -6,7 +7,7 @@ const UserProfile = () => {
 
     const fetchUser = async ()=>{
       try {
-        const res = await fetch("https://fullstack-quickcart-1.onrender.com/me", {credentials:"include"})
+        const res = await fetch(`${API_URL}/me`, {credentials:"include"})
         const data = await res.json()
         console.log(data.user);
         

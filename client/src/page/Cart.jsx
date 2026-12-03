@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import API_URL from "../config/api";
 
 const Cart = () => {
     const [cart, setCart] = useState({});
 
     const fetchCart = async () => {
         try {
-            const res = await fetch("https://fullstack-quickcart-1.onrender.com/cart", {
+            const res = await fetch(`${API_URL}/cart`, {
                 credentials: "include",
             });
 
@@ -23,9 +24,9 @@ const Cart = () => {
 
     const handleRemoveFromCart = async (prodId) => {
         try {
-            const res = await fetch(`https://fullstack-quickcart-1.onrender.com/cart/${prodId}`, {
-                method: "DELETE",
-                credentials: "include",
+            const res = await fetch(`${API_URL}/cart/${prodId}`, {
+              method: "DELETE",
+              credentials: "include",
             });
             const data = await res.json();
             toast.success("Item Removed From Cart");
@@ -38,10 +39,10 @@ const Cart = () => {
 
     const handleUpdateQuantity = async (prodId, action) => {
         try {
-            const res = await fetch(
-                `https://fullstack-quickcart-1.onrender.com/cart/${prodId}/${action}`,
-                { method: "PUT", credentials: "include" },
-            );
+            const res = await fetch(`${API_URL}/cart/${prodId}/${action}`, {
+              method: "PUT",
+              credentials: "include",
+            });
             const data = await res.json();
             console.log(data);
             fetchCart();

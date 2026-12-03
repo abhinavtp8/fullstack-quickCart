@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ShieldCheck,
 } from "lucide-react";
+import API_URL from "../config/api";
 
 const UsersManagement = () => {
 
@@ -21,7 +22,7 @@ const UsersManagement = () => {
 
   const fetchUsers = async () => {
     try {
-      const res = await fetch("https://fullstack-quickcart-1.onrender.com/admin/users", { credentials: "include" });
+      const res = await fetch(`${API_URL}/admin/users`, { credentials: "include" });
       const data = await res.json();
       if (data.success) {
         console.log(data);

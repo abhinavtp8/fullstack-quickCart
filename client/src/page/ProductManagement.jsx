@@ -15,6 +15,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import API_URL from "../config/api";
 
 const emptyProduct = {
   productName: "",
@@ -53,7 +54,7 @@ const ProductManagement = () => {
   const fetchProducts = async () => {
     try {
       const res = await fetch(
-        "https://fullstack-quickcart-1.onrender.com/products",
+        `${API_URL}/products`,
       );
       const data = await res.json();
       console.log(data);

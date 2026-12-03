@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import toast from 'react-hot-toast'
+import API_URL from "../config/api";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
 
   const fetchProducts = async () => {
     try {
-      const res = await fetch("https://fullstack-quickcart-1.onrender.com/products");
+      const res = await fetch(`${API_URL}/products`);
       const data = await res.json();
       console.log(data.products);
       setProducts(data.products)
@@ -16,7 +17,12 @@ const Products = () => {
   };
 
   const handleAddToCart = async(id,price)=>{
-    const res = await fetch("https://fullstack-quickcart-1.onrender.com/add-to-cart", {method: "POST", headers:{ "Content-Type": "application/json" }, credentials:"include", body: JSON.stringify({id,price})})
+    const res = await fetch(`${API_URL}/add-to-cart`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ id, price }),
+    });
     const data = await res.json()
     console.log(data);
     toast.success("Item Added To Cart")
