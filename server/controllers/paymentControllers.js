@@ -9,7 +9,7 @@ const orders = new Map();
 // Create Razorpay order
 export const createOrder = async (req, res) => {
   try {
-    const userCart = await Cart.findOne({ user: req.user });
+    const userCart = await Cart.findOne({ user: req.user._id });
 
     // const amount = 100; // ₹499 in paise
     const amount = userCart.totalPrice * 100; // ₹499 in paise
