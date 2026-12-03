@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import API_URL from "../config/api.js";
+// import API_URL from "../config/api.js";
+import { useAuth } from "../context/useAuth";
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -19,27 +21,45 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
 
-    console.log("Login Data:", formData);
-    const res = await fetch(`${API_URL}/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify(formData),
-    });
+  //   console.log("Login Data:", formData);
+  //   const res = await fetch(`${API_URL}/login`, {
+  //     method: "POST",
+  //     headers: { "Content-Type": "application/json" },
+  //     credentials: "include",
+  //     body: JSON.stringify(formData),
+  //   });
 
-    const data = await res.json();
-    console.log(data);
+  //   const data = await res.json();
+  //   console.log(data);
 
-    if (data.success && data.user.role === "user") {
-      return navigate("/");
+  //   if (data.success && data.user.role === "user") {
+  //     return navigate("/");
+  //   }
+  //   if (data.success && data.user.role === "admin") {
+  //     return navigate("/admindashboard");
+  //   }
+  // };
+
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const data = await login(formData.email, formData.password);
+
+    if (data.user.role === "admin") {
+      navigate("/admin");
+    } else {
+      navigate("/");
     }
-    if (data.success && data.user.role === "admin") {
-      return navigate("/admindashboard");
-    }
-  };
+  } catch (error) {
+    console.error("Login failed:", error);
+  }
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
