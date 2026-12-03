@@ -24,8 +24,8 @@ app.use(express.json()); //built-in middleware
 
 const allowedOrigins = [
   "http://localhost:5137",
-  "https://fullstack-quickcart.vercel.app"
-]
+  "https://fullstack-quickcart.vercel.app",
+];
 app.use(
   cors({
     origin: allowedOrigins,
